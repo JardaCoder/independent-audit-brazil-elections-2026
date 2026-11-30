@@ -7,6 +7,7 @@ o arquivo é conferido.
     python3 scripts/baixar_dados_tse.py bu_2t           # BUs do 2º turno (~150 MB, já versionado)
     python3 scripts/baixar_dados_tse.py bu_1t votacao_secao
     python3 scripts/baixar_dados_tse.py arquivos_urna_2t AC RR AP   # BU/RDV/log assinados de cada urna (grande!)
+    python3 scripts/baixar_dados_tse.py arquivos_urna_1t AC RR AP   # idem, 1º turno (usado em analise/mesarios.py)
 """
 import hashlib
 import json
@@ -56,26 +57,29 @@ def sha512(caminho):
         return hashlib.file_digest(f, "sha512").hexdigest()
 
 
-URNA_2T = "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/arqurnatot/bu_imgbu_logjez_rdv_vscmr_2026_2t_{}.zip"
+URNA = "https://cdn.tse.jus.br/estatistica/sead/eleicoes/eleicoes2026/arqurnatot/bu_imgbu_logjez_rdv_vscmr_2026_{}t_{}.zip"
 
 
-def arquivos_urna_2t(ufs):
-    """O catálogo ainda não lista o 2º turno destes pacotes; a URL segue o padrão do 1º turno."""
-    destino = os.path.join(RAIZ, "arquivos_urna", "2turno")
+def arquivos_urna(turno, ufs):
+    """Pacotes com BU, RDV, log e assinatura de cada urna. O catálogo não lista os do 2º turno; a URL segue o padrão."""
+    destino = os.path.join(RAIZ, "arquivos_urna", f"{turno}turno")
     os.makedirs(destino, exist_ok=True)
     for uf in ufs:
-        url = URNA_2T.format(uf.upper())
+        url = URNA.format(turno, uf.upper())
         print("baixando", url)
-        baixar(url, os.path.join(destino, url.rsplit("/", 1)[-1]))
+        arq = os.path.join(destino, url.rsplit("/", 1)[-1])
+        baixar(url, arq)
+        print("sha512", sha512(arq), os.path.basename(arq))
 
 
 def main(nomes):
-    if nomes and nomes[0] == "arquivos_urna_2t":
-        return arquivos_urna_2t(nomes[1:])
+    if nomes and nomes[0] in ("arquivos_urna_1t", "arquivos_urna_2t"):
+        return arquivos_urna(nomes[0][-2], nomes[1:])
     if not nomes:
         for k, (pac, pasta, _) in CONJUNTOS.items():
             print(f"{k:30} -> dados/tse/2026/{pasta}  ({pac})")
         print(f"{'arquivos_urna_2t <UF> ...':30} -> dados/tse/2026/arquivos_urna/2turno  (BU, RDV, log e assinatura de cada urna)")
+        print(f"{'arquivos_urna_1t <UF> ...':30} -> dados/tse/2026/arquivos_urna/1turno  (idem, 1º turno; conferir com o MANIFESTO.csv)")
         return
     for nome in nomes:
         pacote, pasta, filtro = CONJUNTOS[nome]

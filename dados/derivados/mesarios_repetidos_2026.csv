@@ -1,0 +1,231 @@
+turno,titulo,secoes,onde,titulo_valido,uf_do_titulo,ufs_das_secoes,eleitor_em_quantas,menor_intervalo_min,secoes_lista
+1,mf885ce7f58,2,mesmo local de votação,True,AP,AP,1,585,AP-OIAPOQUE-4-93; AP-OIAPOQUE-4-68
+1,md4d3f75810,2,mesmo local de votação,True,AP,AP,1,83,AP-OIAPOQUE-4-74; AP-OIAPOQUE-4-83
+1,m17c8e93636,2,mesmo local de votação,True,AP,AP,0,634,AP-MACAPÁ-2-840; AP-MACAPÁ-2-844
+1,m47e8d8e790,2,mesmo local de votação,True,AP,AP,1,2,AP-MACAPÁ-10-414; AP-MACAPÁ-10-142
+1,m706dcb5d9d,2,mesmo local de votação,True,AP,AP,0,8,AP-MACAPÁ-14-271; AP-MACAPÁ-14-279
+1,m30670e80a3,2,mesmo local de votação,True,AP,AP,1,597,AP-MACAPÁ-14-273; AP-MACAPÁ-14-275
+1,me2a011a2f6,2,mesmo local de votação,True,AP,AP,1,15,AP-MACAPÁ-2-734; AP-MACAPÁ-2-744
+1,m9ba658f1eb,2,mesmo local de votação,True,AP,AP,0,44,AP-AMAPÁ-1-34; AP-AMAPÁ-1-2
+1,m241d0871b1,2,mesmo local de votação,True,AP,AP,1,45,AP-AMAPÁ-1-34; AP-AMAPÁ-1-2
+1,m816245f507,2,mesmo local de votação,True,AP,AP,0,47,AP-AMAPÁ-1-34; AP-AMAPÁ-1-2
+1,mbe0163eb75,2,mesmo local de votação,True,AP,AP,0,599,AP-OIAPOQUE-4-61; AP-OIAPOQUE-4-62
+1,me974b83268,2,mesmo local de votação,True,AP,AP,0,585,AP-OIAPOQUE-4-93; AP-OIAPOQUE-4-68
+1,mbf891ecbc2,2,mesmo local de votação,True,AP,AP,1,585,AP-OIAPOQUE-4-82; AP-OIAPOQUE-4-40
+1,m047731815d,2,mesmo local de votação,True,RR,RR,0,562,RR-BOA VISTA-5-188; RR-BOA VISTA-5-309
+1,m1d813f6d74,2,mesmo local de votação,True,RR,RR,0,18,RR-BOA VISTA-5-149; RR-BOA VISTA-5-449
+1,mc8fd5a341f,2,mesmo local de votação,True,AP,AP,0,572,AP-MACAPÁ-14-326; AP-MACAPÁ-14-323
+1,m7c8c8c173b,2,mesmo local de votação,True,AP,AP,1,20,AP-MACAPÁ-2-349; AP-MACAPÁ-2-79
+1,md6f26f7bb4,2,mesmo local de votação,True,RR,RR,1,14,RR-BOA VISTA-1-317; RR-BOA VISTA-1-223
+1,m15e4ec049d,2,mesmo local de votação,True,AP,AP,0,613,AP-MACAPÁ-10-361; AP-MACAPÁ-10-331
+1,m77504d0e75,2,mesmo local de votação,True,AC,AC,0,8,AC-RIO BRANCO-1-158; AC-RIO BRANCO-1-159
+1,m9c21df5e77,2,mesmo local de votação,True,AP,AP,1,548,AP-MACAPÁ-14-134; AP-MACAPÁ-14-131
+1,mbb0af3fd02,2,mesmo local de votação,True,AP,AP,1,649,AP-MACAPÁ-14-36; AP-MACAPÁ-14-34
+1,mfcd6245aea,2,mesmo local de votação,True,AP,AP,1,22,AP-MACAPÁ-14-214; AP-MACAPÁ-14-225
+1,mc9018d58ee,2,mesmo local de votação,True,AC,AC,1,641,AC-ACRELÂNDIA-8-160; AC-ACRELÂNDIA-8-85
+1,macff247716,2,mesmo local de votação,True,AP,AP,0,624,AP-LARANJAL DO JARI-7-120; AP-LARANJAL DO JARI-7-103
+1,me3f4a58f95,2,mesmo local de votação,True,AP,AP,0,19,AP-MACAPÁ-2-893; AP-MACAPÁ-2-895
+1,md9d196c851,2,mesmo local de votação,True,AP,AP,0,597,AP-SANTANA-6-138; AP-SANTANA-6-39
+1,mfd1a12e89f,2,mesmo local de votação,True,AC,AC,0,14,AC-RIO BRANCO-1-796; AC-RIO BRANCO-1-553
+1,md459272a96,2,mesmo local de votação,True,AP,AP,0,576,AP-AMAPÁ-1-29; AP-AMAPÁ-1-34
+1,m5e40c21be1,2,mesmo local de votação,True,AP,AP,1,18,AP-MACAPÁ-10-289; AP-MACAPÁ-10-179
+1,m9e9d8c344f,2,"mesma zona, outro local",True,RR,RR,1,232,RR-BOA VISTA-5-782; RR-BOA VISTA-5-240
+1,m485dd334ec,2,mesmo local de votação,True,AP,AP,0,565,AP-MACAPÁ-2-508; AP-MACAPÁ-2-452
+1,mef16c98710,2,mesmo local de votação,True,RR,RR,0,567,RR-CARACARAÍ-2-88; RR-CARACARAÍ-2-188
+1,m25115afb00,2,mesmo local de votação,True,AC,AC,0,51,AC-FEIJÓ-7-30; AC-FEIJÓ-7-31
+1,m00712cf8a9,2,"mesma zona, outro local",True,AC,AC,0,8,AC-MANOEL URBANO-3-130; AC-MANOEL URBANO-3-139
+1,ma51d34a341,2,mesmo local de votação,True,AC,AC,1,637,AC-ACRELÂNDIA-8-160; AC-ACRELÂNDIA-8-85
+1,m18789bca1f,2,mesmo local de votação,True,AC,AC,1,590,AC-ACRELÂNDIA-8-85; AC-ACRELÂNDIA-8-160
+1,m0f0f2af36e,2,mesmo local de votação,True,RR,RR,1,561,RR-NORMANDIA-9-61; RR-NORMANDIA-9-63
+1,m29b5a9bf66,2,mesmo local de votação,True,RR,RR,0,560,RR-BOA VISTA-5-702; RR-BOA VISTA-5-457
+1,me8361ff3fa,2,mesmo local de votação,True,RR,RR,1,81,RR-BOA VISTA-5-327; RR-BOA VISTA-5-348
+1,m5efcf17a6c,2,mesmo local de votação,True,RR,RR,1,77,RR-BOA VISTA-1-667; RR-BOA VISTA-1-665
+1,md6adaf50ea,2,mesmo local de votação,True,AC,AC,1,557,AC-SENA MADUREIRA-3-86; AC-SENA MADUREIRA-3-138
+1,m7f41e0d3a3,2,mesmo local de votação,True,AP,AP,0,575,AP-AMAPÁ-1-29; AP-AMAPÁ-1-34
+1,m00d730fea1,2,mesmo local de votação,True,AP,AP,1,562,AP-OIAPOQUE-4-68; AP-OIAPOQUE-4-93
+1,m863aadde13,2,mesmo local de votação,True,AP,AP,1,12,AP-MACAPÁ-2-924; AP-MACAPÁ-2-929
+1,me99c052749,2,mesmo local de votação,True,AP,AP,0,572,AP-MACAPÁ-14-28; AP-MACAPÁ-14-29
+1,m1d82ba50aa,2,mesmo local de votação,True,AP,AP,1,31,AP-MACAPÁ-2-878; AP-MACAPÁ-2-875
+1,m4795b1a9fd,2,mesmo local de votação,True,AC,AC,1,569,AC-RIO BRANCO-1-731; AC-RIO BRANCO-1-790
+1,mea569d4a3c,2,mesmo local de votação,True,AP,AP,1,26,AP-MACAPÁ-10-254; AP-MACAPÁ-10-437
+1,m58449fb7f7,2,mesmo local de votação,True,AP,AP,1,1,AP-MACAPÁ-10-414; AP-MACAPÁ-10-142
+1,m5de12c91e9,2,mesmo local de votação,True,AP,AP,0,592,AP-MACAPÁ-2-351; AP-MACAPÁ-2-453
+1,m7c82cc8dbd,2,mesmo local de votação,True,AP,AP,1,352,AP-MACAPÁ-2-888; AP-MACAPÁ-2-886
+1,m8b65a91707,2,mesmo local de votação,True,AC,AC,1,567,AC-RIO BRANCO-9-47; AC-RIO BRANCO-9-46
+1,md98bafa3b1,2,mesmo local de votação,True,AP,AP,1,43,AP-AMAPÁ-1-34; AP-AMAPÁ-1-2
+1,md5fc72ada6,2,mesmo local de votação,True,AC,AC,1,14,AC-RIO BRANCO-1-501; AC-RIO BRANCO-1-436
+1,m00135fca25,2,mesmo local de votação,True,AP,AP,1,564,AP-CUTIAS-10-394; AP-CUTIAS-10-439
+1,m287dddd414,2,mesmo local de votação,True,AP,AP,0,14,AP-SANTANA-6-181; AP-SANTANA-6-197
+1,m83eccea58b,2,mesmo local de votação,True,AP,AP,1,24,AP-MACAPÁ-14-378; AP-MACAPÁ-14-379
+1,mf396c0a838,2,mesmo local de votação,True,AP,AP,0,10,AP-MACAPÁ-2-950; AP-MACAPÁ-2-946
+1,m0f07b960ec,2,mesmo local de votação,True,AP,AP,0,560,AP-OIAPOQUE-4-68; AP-OIAPOQUE-4-93
+1,m0a27c8e06d,2,mesmo local de votação,True,AP,AP,1,188,AP-MACAPÁ-14-143; AP-MACAPÁ-14-142
+1,m17ae71f2e0,2,mesmo local de votação,True,AC,AC,1,640,AC-ACRELÂNDIA-8-160; AC-ACRELÂNDIA-8-85
+1,m1587018d41,2,mesmo local de votação,True,AC,AC,0,554,AC-RIO BRANCO-1-649; AC-RIO BRANCO-1-651
+1,m4e830ae58a,2,mesmo local de votação,True,AP,AP,1,611,AP-MACAPÁ-10-375; AP-MACAPÁ-10-304
+1,m5826d6c2d9,2,mesmo local de votação,True,AP,AP,0,586,AP-OIAPOQUE-4-82; AP-OIAPOQUE-4-40
+1,m9b4f69cef2,2,mesmo local de votação,True,AP,AP,0,583,AP-OIAPOQUE-4-82; AP-OIAPOQUE-4-40
+1,mba30a131ab,2,mesmo local de votação,True,AP,AP,1,575,AP-MACAPÁ-2-79; AP-MACAPÁ-2-77
+1,m79c524edc8,2,mesmo local de votação,True,AC,AC,0,572,AC-RIO BRANCO-1-820; AC-RIO BRANCO-1-850
+1,m29ee41caff,2,mesmo local de votação,True,AC,AC,1,547,AC-SENA MADUREIRA-3-86; AC-SENA MADUREIRA-3-138
+1,m9815f22d97,2,mesmo local de votação,True,AP,AP,1,23,AP-MACAPÁ-14-91; AP-MACAPÁ-14-85
+1,me6cf5ad6b4,2,mesmo local de votação,True,AC,AC,0,578,AC-CAPIXABA-2-72; AC-CAPIXABA-2-71
+1,ma69343d47d,2,mesmo local de votação,True,AP,AP,1,565,AP-MACAPÁ-2-673; AP-MACAPÁ-2-697
+1,m6bbc0e7e3e,2,mesmo local de votação,True,AC,AC,0,573,AC-FEIJÓ-7-88; AC-FEIJÓ-7-82
+1,m8cba462c02,2,mesmo local de votação,True,AC,AC,1,565,AC-RIO BRANCO-1-693; AC-RIO BRANCO-1-692
+1,m421adca1da,2,mesmo local de votação,True,AP,AP,0,553,AP-MACAPÁ-10-345; AP-MACAPÁ-10-144
+1,m4a4a84b0ff,2,mesmo local de votação,True,AP,AP,0,619,AP-SANTANA-6-94; AP-SANTANA-6-39
+1,mac306fe966,2,mesmo local de votação,True,AC,AC,1,52,AC-EPITACIOLÂNDIA-6-147; AC-EPITACIOLÂNDIA-6-65
+1,m09b0b2c396,2,mesmo local de votação,True,AP,AP,0,525,AP-MACAPÁ-10-421; AP-MACAPÁ-10-378
+1,meeac7b55f4,2,mesmo local de votação,True,AP,AP,1,572,AP-MACAPÁ-14-49; AP-MACAPÁ-14-50
+1,m498d223c3d,2,mesmo local de votação,True,AP,AP,0,576,AP-MACAPÁ-14-250; AP-MACAPÁ-14-247
+1,mf8b1af2d88,2,mesmo local de votação,True,AP,AP,1,583,AP-MACAPÁ-14-131; AP-MACAPÁ-14-134
+1,mc37320591a,2,mesmo local de votação,True,AP,AP,1,1,AP-MACAPÁ-10-414; AP-MACAPÁ-10-142
+1,m9a6422a322,2,mesmo local de votação,True,AP,AP,1,0,AP-MACAPÁ-10-142; AP-MACAPÁ-10-414
+1,m83ec982daa,2,mesmo local de votação,True,AC,AC,1,565,AC-SENA MADUREIRA-3-138; AC-SENA MADUREIRA-3-86
+1,m5a40fd25c8,2,mesmo local de votação,True,AP,AP,0,557,AP-VITÓRIA DO JARI-7-163; AP-VITÓRIA DO JARI-7-167
+1,m3abb776235,2,mesmo local de votação,True,AP,AP,1,574,AP-VITÓRIA DO JARI-7-165; AP-VITÓRIA DO JARI-7-163
+1,m81371f95c0,2,"mesma zona, outro local",True,AP,AP,0,566,AP-SANTANA-6-206; AP-SANTANA-6-228
+1,m546e27020a,2,mesmo local de votação,True,AP,AP,0,706,AP-MACAPÁ-2-355; AP-MACAPÁ-2-827
+1,mfff7919689,2,mesmo local de votação,True,AP,AP,0,609,AP-MACAPÁ-10-280; AP-MACAPÁ-10-151
+1,m8752ada8dd,2,mesmo local de votação,True,AP,AP,0,620,AP-MACAPÁ-14-88; AP-MACAPÁ-14-83
+1,m36486443a6,2,mesmo local de votação,True,AP,AP,1,545,AP-OIAPOQUE-4-40; AP-OIAPOQUE-4-82
+1,mb6f0536582,2,mesmo local de votação,True,AP,AP,0,677,AP-SANTANA-6-6; AP-SANTANA-6-72
+1,m0f34da7321,2,mesmo local de votação,True,AP,AP,0,573,AP-MACAPÁ-10-229; AP-MACAPÁ-10-216
+1,meb6f343c8f,2,"mesma zona, outro local",True,AP,AP,1,616,AP-MAZAGÃO-5-81; AP-MAZAGÃO-5-101
+1,m6178e970df,2,mesmo local de votação,True,AC,AC,1,589,AC-ACRELÂNDIA-8-85; AC-ACRELÂNDIA-8-160
+1,m2bb3f9b0f9,2,mesmo local de votação,True,AC,AC,1,637,AC-ACRELÂNDIA-8-160; AC-ACRELÂNDIA-8-85
+1,mdb18b71930,2,mesmo local de votação,True,AP,AP,0,579,AP-OIAPOQUE-4-91; AP-OIAPOQUE-4-71
+1,mc2fcb57eba,2,mesmo local de votação,True,AC,AC,0,557,AC-SENA MADUREIRA-3-86; AC-SENA MADUREIRA-3-138
+1,m0ef702ed29,2,mesmo local de votação,True,AP,AP,0,598,AP-SANTANA-6-19; AP-SANTANA-6-20
+1,m1b61502da5,2,mesmo local de votação,True,AP,AP,1,562,AP-OIAPOQUE-4-68; AP-OIAPOQUE-4-93
+1,m82577948b4,2,mesmo local de votação,True,AP,AP,1,625,AP-MACAPÁ-14-25; AP-MACAPÁ-14-23
+1,mb8bc8a6a13,2,mesmo local de votação,True,AP,AP,0,650,AP-MACAPÁ-14-21; AP-MACAPÁ-14-27
+1,m42d86808fe,2,mesmo local de votação,True,AP,AP,0,11,AP-MACAPÁ-10-358; AP-MACAPÁ-10-198
+1,meecdc2b364,2,mesmo local de votação,True,AP,AP,1,206,AP-CUTIAS-10-439; AP-CUTIAS-10-394
+1,m46f3f7d7f2,2,mesmo local de votação,True,AP,AP,1,599,AP-MACAPÁ-2-842; AP-MACAPÁ-2-840
+1,md7a2ba1337,2,mesmo local de votação,True,AP,AP,0,585,AP-MACAPÁ-2-888; AP-MACAPÁ-2-883
+1,m1a83f0eac0,2,mesmo local de votação,True,AC,AC,0,567,AC-SENA MADUREIRA-3-138; AC-SENA MADUREIRA-3-86
+1,m4b1eadb8c1,2,mesmo local de votação,True,AP,AP,0,603,AP-SANTANA-6-99; AP-SANTANA-6-107
+1,m4035489c7b,2,mesmo local de votação,True,AP,AP,0,630,AP-MACAPÁ-2-587; AP-MACAPÁ-2-93
+1,m43a2ed2e58,2,mesmo local de votação,True,AC,AC,1,34,AC-RIO BRANCO-9-358; AC-RIO BRANCO-9-457
+1,m6e1b101595,2,mesmo local de votação,True,AP,AP,1,626,AP-LARANJAL DO JARI-7-14; AP-LARANJAL DO JARI-7-15
+1,m81f43c45aa,2,"mesma zona, outro local",True,AC,AC,2,32,AC-EPITACIOLÂNDIA-6-147; AC-EPITACIOLÂNDIA-6-156
+1,m87da778f69,2,mesmo local de votação,True,AC,AC,1,6,AC-SENADOR GUIOMARD-8-130; AC-SENADOR GUIOMARD-8-277
+1,m1dda9a81b1,2,mesmo local de votação,True,AC,AC,0,476,AC-RIO BRANCO-1-99; AC-RIO BRANCO-1-97
+1,mf25f06ee80,2,mesmo local de votação,True,AP,AP,0,540,AP-OIAPOQUE-4-28; AP-OIAPOQUE-4-14
+1,m58024e0c40,2,mesmo local de votação,True,AP,AP,0,606,AP-MACAPÁ-2-702; AP-MACAPÁ-2-629
+1,m1b809ac596,2,mesmo local de votação,True,AP,AP,0,595,AP-MACAPÁ-2-327; AP-MACAPÁ-2-310
+1,m7936ece1a0,2,"mesma zona, outro local",True,AC,AC,0,39,AC-CRUZEIRO DO SUL-4-246; AC-CRUZEIRO DO SUL-4-488
+1,me4adf5fc76,2,mesmo local de votação,True,AP,AP,0,26,AP-MACAPÁ-2-788; AP-MACAPÁ-2-761
+1,mb5fcbb1eec,2,"mesma zona, outro local",True,AP,AP,0,12,AP-LARANJAL DO JARI-7-93; AP-LARANJAL DO JARI-7-119
+1,mc61b988e55,2,mesmo local de votação,True,AC,AC,0,11,AC-RIO BRANCO-9-277; AC-RIO BRANCO-9-284
+1,mfa8035c554,2,mesmo local de votação,True,AP,AP,1,11,AP-MACAPÁ-2-409; AP-MACAPÁ-2-424
+1,m6eb66a4be3,2,"mesma zona, outro local",True,AP,AP,1,23,AP-MACAPÁ-2-730; AP-MACAPÁ-2-380
+1,m721c65f20d,2,mesmo local de votação,True,AP,AP,1,573,AP-MACAPÁ-14-248; AP-MACAPÁ-14-253
+1,m025295b4e8,2,mesmo local de votação,True,AP,AP,0,575,AP-SANTANA-6-39; AP-SANTANA-6-94
+1,mf81ddfe2ca,2,mesmo local de votação,True,AC,AC,1,589,AC-ACRELÂNDIA-8-85; AC-ACRELÂNDIA-8-160
+1,m9c591c7e9a,2,mesmo local de votação,True,AC,AC,1,651,AC-BRASILÉIA-6-120; AC-BRASILÉIA-6-23
+1,m3adbf3fc9f,2,mesmo local de votação,True,AP,AP,0,547,AP-SANTANA-6-208; AP-SANTANA-6-112
+1,m3ad244771f,2,mesmo local de votação,True,AP,AP,1,543,AP-OIAPOQUE-4-40; AP-OIAPOQUE-4-82
+1,m88c366ac59,2,mesmo local de votação,True,AP,AP,0,608,AP-MACAPÁ-2-591; AP-MACAPÁ-2-542
+1,m5209488dfb,2,mesmo local de votação,True,AP,AP,0,690,AP-MACAPÁ-2-622; AP-MACAPÁ-2-837
+1,m5586c972c1,2,mesmo local de votação,True,AC,AC,0,572,AC-SENA MADUREIRA-3-138; AC-SENA MADUREIRA-3-86
+1,m21dc47935f,2,mesmo local de votação,True,AP,AP,1,1,AP-MACAPÁ-10-414; AP-MACAPÁ-10-142
+1,m473ad4b324,2,mesmo local de votação,True,AC,AC,1,272,AC-CRUZEIRO DO SUL-4-42; AC-CRUZEIRO DO SUL-4-43
+1,mc0de0f8dfd,2,mesmo local de votação,True,AC,AC,0,570,AC-SENA MADUREIRA-3-138; AC-SENA MADUREIRA-3-86
+1,m9f821a16fb,2,mesmo local de votação,True,AC,AC,1,67,AC-CRUZEIRO DO SUL-4-205; AC-CRUZEIRO DO SUL-4-192
+1,m5e71d2460f,2,mesmo local de votação,True,AC,AC,0,39,AC-RIO BRANCO-9-272; AC-RIO BRANCO-9-113
+1,m071c5e0d78,2,mesmo local de votação,True,PA,AP,1,638,AP-MACAPÁ-14-292; AP-MACAPÁ-14-293
+1,m3182ba95c7,2,mesmo local de votação,True,RO,AC,1,47,AC-RIO BRANCO-9-447; AC-RIO BRANCO-9-98
+1,m34f7e1268a,2,mesmo local de votação,True,MA,RR,1,30,RR-CANTÁ-5-500; RR-CANTÁ-5-501
+1,mcf87b77e02,2,mesmo local de votação,True,PA,AP,0,571,AP-MACAPÁ-10-362; AP-MACAPÁ-10-313
+1,mf372c4eb19,2,mesmo local de votação,True,AM,RR,0,176,RR-BOA VISTA-5-369; RR-BOA VISTA-5-699
+1,mf5749dc0b6,2,mesmo local de votação,True,PA,AP,1,572,AP-MACAPÁ-2-626; AP-MACAPÁ-2-649
+1,m1d3f8d71c0,2,mesmo local de votação,True,PA,AP,1,585,AP-OIAPOQUE-4-82; AP-OIAPOQUE-4-40
+1,mcd4acf37d1,2,mesmo local de votação,True,PA,AP,0,584,AP-OIAPOQUE-4-5; AP-OIAPOQUE-4-52
+1,m9fe43d8fc6,2,mesmo local de votação,True,PA,AP,1,620,AP-MACAPÁ-14-139; AP-MACAPÁ-14-138
+1,ma5cc7a6d97,2,mesmo local de votação,True,MG,AP,1,1,AP-LARANJAL DO JARI-7-76; AP-LARANJAL DO JARI-7-90
+2,mebe3c49dcf,2,mesmo local de votação,True,AP,AP,0,8,AP-MACAPÁ-2-83; AP-MACAPÁ-2-579
+2,m9bb4943904,2,mesmo local de votação,True,AP,AP,0,526,AP-OIAPOQUE-4-58; AP-OIAPOQUE-4-89
+2,me6ce0ba7ea,2,mesmo local de votação,True,AP,AP,1,16,AP-MACAPÁ-2-627; AP-MACAPÁ-2-684
+2,m953cffef8b,2,mesmo local de votação,True,AC,AC,1,550,AC-XAPURI-2-21; AC-XAPURI-2-56
+2,m99c66afa7a,2,mesmo local de votação,True,AC,AC,1,546,AC-XAPURI-2-21; AC-XAPURI-2-56
+2,mbebd4bf169,2,mesmo local de votação,True,AC,AC,0,62,AC-RIO BRANCO-9-453; AC-RIO BRANCO-9-161
+2,m7c30269e2d,2,mesmo local de votação,True,AC,AC,1,157,AC-RIO BRANCO-9-453; AC-RIO BRANCO-9-161
+2,mee56bb6f73,2,mesmo local de votação,True,AP,AP,1,58,AP-MACAPÁ-2-728; AP-MACAPÁ-2-713
+2,m99cda39d7e,2,mesmo local de votação,True,AP,AP,1,27,AP-MACAPÁ-2-845; AP-MACAPÁ-2-854
+2,m2c2ca16a00,2,mesmo local de votação,True,RR,RR,1,22,RR-BOA VISTA-1-720; RR-BOA VISTA-1-715
+2,mf832ebc26d,2,mesmo local de votação,True,AC,AC,1,561,AC-RIO BRANCO-1-477; AC-RIO BRANCO-1-189
+2,m39cc98da27,2,mesmo local de votação,True,AP,AP,1,11,AP-MACAPÁ-14-345; AP-MACAPÁ-14-343
+2,mf92ea027c4,2,mesmo local de votação,True,AP,AP,0,14,AP-SANTANA-6-131; AP-SANTANA-6-104
+2,m4800a941d4,2,mesmo local de votação,True,RR,RR,1,1,RR-ALTO ALEGRE-3-14; RR-ALTO ALEGRE-3-15
+2,m95e7f09ca0,2,mesmo local de votação,True,RR,RR,0,560,RR-RORAINÓPOLIS-8-79; RR-RORAINÓPOLIS-8-89
+2,m7a1b84ccb1,2,mesmo local de votação,True,AP,AP,1,560,AP-MACAPÁ-14-45; AP-MACAPÁ-14-49
+2,mceb0f616ac,2,mesmo local de votação,True,RR,RR,0,82,RR-BOA VISTA-5-241; RR-BOA VISTA-5-101
+2,m09f0f5a0e1,2,mesmo local de votação,True,AC,AC,0,561,AC-XAPURI-2-56; AC-XAPURI-2-21
+2,m7e6301bb70,2,mesmo local de votação,True,AC,AC,0,44,AC-RIO BRANCO-1-189; AC-RIO BRANCO-1-477
+2,mff7d1cffa6,2,mesmo local de votação,True,RR,RR,0,536,RR-RORAINÓPOLIS-8-89; RR-RORAINÓPOLIS-8-79
+2,m53d3114c87,2,mesmo local de votação,True,AP,AP,0,562,AP-MACAPÁ-14-242; AP-MACAPÁ-14-237
+2,mf7f5f10c22,2,mesmo local de votação,True,AP,AP,0,574,AP-ITAUBAL-10-249; AP-ITAUBAL-10-297
+2,m711f972be1,2,mesmo local de votação,True,AP,AP,0,575,AP-MACAPÁ-14-82; AP-MACAPÁ-14-89
+2,m5406a29390,2,mesmo local de votação,True,AP,AP,0,551,AP-MACAPÁ-2-107; AP-MACAPÁ-2-634
+2,m94b60c3d09,2,mesmo local de votação,True,RR,RR,1,4,RR-NORMANDIA-9-69; RR-NORMANDIA-9-71
+2,m72aaf663cc,2,mesmo local de votação,True,AC,AC,1,18,AC-RIO BRANCO-1-460; AC-RIO BRANCO-1-478
+2,mad75e5c78b,2,mesmo local de votação,True,AP,AP,1,554,AP-MACAPÁ-2-879; AP-MACAPÁ-2-880
+2,m3788757815,2,mesmo local de votação,True,AP,AP,1,569,AP-OIAPOQUE-4-36; AP-OIAPOQUE-4-38
+2,med11576872,2,mesmo local de votação,True,AP,AP,0,585,AP-OIAPOQUE-4-18; AP-OIAPOQUE-4-4
+2,m248b7a843e,2,mesmo local de votação,True,AC,AC,0,72,AC-RIO BRANCO-9-161; AC-RIO BRANCO-9-453
+2,m8acf2c7678,2,mesmo local de votação,True,AC,AC,0,69,AC-RIO BRANCO-1-780; AC-RIO BRANCO-1-849
+2,m0779105d24,2,mesmo local de votação,True,AP,AP,0,548,AP-MACAPÁ-2-544; AP-MACAPÁ-2-450
+2,m7cc7de3f5a,2,mesmo local de votação,True,AP,AP,1,229,AP-OIAPOQUE-4-47; AP-OIAPOQUE-4-39
+2,m5734fb408b,2,mesmo local de votação,True,AC,AC,0,43,AC-RIO BRANCO-1-189; AC-RIO BRANCO-1-477
+2,m0f5710d477,2,mesmo local de votação,True,AC,AC,0,18,AC-CRUZEIRO DO SUL-4-121; AC-CRUZEIRO DO SUL-4-123
+2,m37ecbefd95,2,mesmo local de votação,True,AP,AP,1,569,AP-MACAPÁ-10-347; AP-MACAPÁ-10-100
+2,m5fa7adc083,2,mesmo local de votação,True,AC,AC,1,561,AC-RIO BRANCO-1-477; AC-RIO BRANCO-1-189
+2,m1121f7db81,2,mesmo local de votação,True,AP,AP,1,588,AP-MACAPÁ-2-638; AP-MACAPÁ-2-629
+2,m50d141347f,2,mesmo local de votação,True,AC,AC,1,560,AC-XAPURI-2-56; AC-XAPURI-2-21
+2,m5098c82dc0,2,"mesma zona, outro local",True,AP,AP,0,573,AP-OIAPOQUE-4-31; AP-OIAPOQUE-4-34
+2,m78fa1f5ec0,2,mesmo local de votação,True,AP,AP,0,550,AP-MACAPÁ-10-119; AP-MACAPÁ-10-126
+2,ma69343d47d,2,mesmo local de votação,True,AP,AP,1,10,AP-MACAPÁ-2-673; AP-MACAPÁ-2-697
+2,m3d934da35b,2,mesmo local de votação,True,AP,AP,1,583,AP-MACAPÁ-2-505; AP-MACAPÁ-2-744
+2,m645dad50de,2,mesmo local de votação,True,AC,AC,1,70,AC-RIO BRANCO-9-161; AC-RIO BRANCO-9-453
+2,m83c61c83fa,2,mesmo local de votação,True,AP,AP,1,567,AP-MACAPÁ-2-885; AP-MACAPÁ-2-883
+2,m2d27bd0d7a,2,mesmo local de votação,True,AP,AP,0,556,AP-MACAPÁ-10-101; AP-MACAPÁ-10-103
+2,m1d15ca679c,2,mesmo local de votação,True,AP,AP,1,571,AP-MACAPÁ-2-855; AP-MACAPÁ-2-852
+2,m2fc20eb9fb,2,mesmo local de votação,True,AP,AP,0,67,AP-MACAPÁ-2-459; AP-MACAPÁ-2-534
+2,ma80eb04098,2,mesmo local de votação,True,AP,AP,1,551,AP-OIAPOQUE-4-51; AP-OIAPOQUE-4-50
+2,me33e1078e6,2,mesmo local de votação,True,AP,AP,0,565,AP-MACAPÁ-2-869; AP-MACAPÁ-2-877
+2,mf8b1af2d88,2,mesmo local de votação,True,AP,AP,1,37,AP-MACAPÁ-14-131; AP-MACAPÁ-14-134
+2,md1a8b77583,2,mesmo local de votação,True,AC,AC,0,570,AC-RIO BRANCO-9-161; AC-RIO BRANCO-9-453
+2,m09f9800364,2,mesmo local de votação,True,AP,AP,0,22,AP-OIAPOQUE-4-64; AP-OIAPOQUE-4-89
+2,m546e27020a,2,mesmo local de votação,True,AP,AP,1,586,AP-MACAPÁ-2-355; AP-MACAPÁ-2-542
+2,mfff7919689,2,mesmo local de votação,True,AP,AP,0,539,AP-MACAPÁ-10-280; AP-MACAPÁ-10-332
+2,m8727bce116,2,mesmo local de votação,True,AC,AC,0,559,AC-XAPURI-2-56; AC-XAPURI-2-21
+2,m172ba384c6,2,mesmo local de votação,True,AC,AC,0,23,AC-RIO BRANCO-9-56; AC-RIO BRANCO-9-168
+2,m282dbe74a4,2,mesmo local de votação,True,AP,AP,0,569,AP-MACAPÁ-2-846; AP-MACAPÁ-2-852
+2,m3b94b897bb,2,mesmo local de votação,True,AC,AC,0,576,AC-RIO BRANCO-9-453; AC-RIO BRANCO-9-161
+2,mdc3f861ff5,2,mesmo local de votação,True,AC,AC,1,561,AC-RIO BRANCO-1-477; AC-RIO BRANCO-1-189
+2,m934964bb33,2,mesmo local de votação,True,AP,AP,1,587,AP-MACAPÁ-2-348; AP-MACAPÁ-2-296
+2,mbe21b90598,2,mesmo local de votação,True,AP,AP,1,26,AP-MACAPÁ-10-153; AP-MACAPÁ-10-170
+2,m56a2becf75,2,mesmo local de votação,True,AP,AP,0,568,AP-MACAPÁ-2-735; AP-MACAPÁ-2-723
+2,mc02f6a5c7d,2,mesmo local de votação,True,AP,AP,0,590,AP-MACAPÁ-2-759; AP-MACAPÁ-2-732
+2,m7049bdc6b5,2,mesmo local de votação,True,AC,AC,0,65,AC-RIO BRANCO-9-453; AC-RIO BRANCO-9-161
+2,m0847c3bbf0,2,mesmo local de votação,True,AP,AP,1,2,AP-MACAPÁ-10-167; AP-MACAPÁ-10-283
+2,m2a038730cf,2,mesmo local de votação,True,AP,AP,1,549,AP-MACAPÁ-2-70; AP-MACAPÁ-2-538
+2,mc1c9c0beba,2,mesmo local de votação,True,AC,AC,1,574,AC-XAPURI-2-21; AC-XAPURI-2-56
+2,m95adb0506b,2,mesmo local de votação,True,AP,AP,1,552,AP-MACAPÁ-10-350; AP-MACAPÁ-10-384
+2,mb504df8021,2,mesmo local de votação,True,AC,AC,1,542,AC-RIO BRANCO-9-117; AC-RIO BRANCO-9-116
+2,m6eb66a4be3,2,"mesma zona, outro local",True,AP,AP,1,17,AP-MACAPÁ-2-730; AP-MACAPÁ-2-378
+2,m39054d2d6a,2,mesmo local de votação,True,AC,AC,1,574,AC-XAPURI-2-21; AC-XAPURI-2-56
+2,m3ce825663b,2,mesmo local de votação,True,AC,AC,1,42,AC-RIO BRANCO-1-189; AC-RIO BRANCO-1-477
+2,m7af8009ba0,2,mesmo local de votação,True,AP,AP,1,290,AP-MACAPÁ-2-667; AP-MACAPÁ-2-709
+2,m7a5873a75d,2,mesmo local de votação,True,AP,AP,1,569,AP-MACAPÁ-2-767; AP-MACAPÁ-2-752
+2,m9f821a16fb,2,mesmo local de votação,True,AC,AC,1,21,AC-CRUZEIRO DO SUL-4-205; AC-CRUZEIRO DO SUL-4-192
+2,mb9d01ea6f3,2,mesmo local de votação,True,AM,RR,0,568,RR-BOA VISTA-5-309; RR-BOA VISTA-5-456
+2,md39c2c2546,2,mesmo local de votação,True,MA,RR,1,25,RR-AMAJARI-7-36; RR-AMAJARI-7-78
+2,mf5749dc0b6,2,mesmo local de votação,True,PA,AP,1,574,AP-MACAPÁ-2-626; AP-MACAPÁ-2-649
+2,mb568256295,2,mesmo local de votação,True,PA,AP,0,580,AP-MACAPÁ-14-82; AP-MACAPÁ-14-92
+2,m7d8cb08d3e,2,mesmo local de votação,True,PA,AP,0,569,AP-MACAPÁ-2-783; AP-MACAPÁ-2-284
+2,m938531c993,2,mesmo local de votação,True,MA,AP,1,578,AP-OIAPOQUE-4-15; AP-OIAPOQUE-4-14
+2,m78faea9333,2,mesmo local de votação,True,SP,AC,0,570,AC-RIO BRANCO-1-189; AC-RIO BRANCO-1-477

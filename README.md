@@ -80,6 +80,7 @@ Cada hipótese abaixo é uma forma de o resultado estar errado ou ter sido alter
 | H8 | A Lei de Benford mostra números inventados. | Sem sinal (teste fraco) |
 | H9 | O 2º turno destoa do 1º, seção por seção. | Refutada |
 | H10 | Os dados ficaram "trancados" por 72 horas para serem alterados. | Procede em parte quanto ao acesso; refutada quanto à alteração |
+| H11 | O mesmo título de mesário aparece em urnas diferentes no mesmo turno, até em estados diferentes. | Acontece; nas UFs lidas, sempre na mesma cidade e sem efeito no voto. Casos entre estados não verificados |
 
 ### O que mudaria a conclusão
 
@@ -409,6 +410,46 @@ Veredito: procede em parte. A crítica de que os dados demoraram a ficar acessí
 escondidos para serem alterados não encontra apoio: os arquivos batem com o resultado assinado às 23h28 do dia 25. A
 conferência de fora seria com os boletins de papel afixados nas seções, que não foram comparados aqui.
 
+### H11. O mesmo mesário apareceu em urnas diferentes?
+
+Circulou a contagem de que cerca de 11,6 mil números de título foram registrados como mesário em mais de uma urna
+(7.092 no 1º turno e 4.774 no 2º), inclusive em estados diferentes, com um caso entre a Bahia e o Rio de Janeiro
+separado por 2 minutos e 42 segundos.
+
+Antes de abrir a votação, cada urna registra os mesários pelo número do título. Se o título é de um eleitor daquela
+seção, a urna compara a digital com a do cadastro. Se não é, a urna guarda o número digitado e a digital lida na
+hora, sem conferir com cadastro nenhum. O número que aparece no log é o número declarado, não uma identidade
+confirmada. Li os logs de todas as urnas do Acre, de Roraima e do Amapá, cada turno no seu próprio pacote
+(`analise/mesarios.py`).
+
+| Turno | Títulos de mesário distintos | Títulos em mais de uma seção | Seções envolvidas | No mesmo local de votação | Em outro município ou estado |
+|---|---|---|---|---|---|
+| 1º | 22.342 | 147 | 223 | 139 | 0 |
+| 2º | 22.093 | 83 | 125 | 81 | 0 |
+
+Os casos restantes (8 no 1º turno e 2 no 2º) são seções da mesma zona, em outro prédio. Todos os números repetidos
+são títulos válidos (os dígitos verificadores conferem), o que afasta erro de digitação ao acaso. O intervalo
+mediano entre o uso do título numa seção e na outra é de cerca de 9 horas, o que combina com alguém que trabalhou
+numa seção e ajudou a fechar a vizinha. As seções envolvidas votaram como as outras dos mesmos locais: Lula teve
+42,0% nelas e 42,6% nas vizinhas no 1º turno, e 45,0% contra 45,7% no 2º.
+
+Dois pontos merecem atenção. Dos mesários que eram eleitores da própria seção, cerca de 1 em cada 7 foi registrado
+mesmo com a digital não conferindo com a do cadastro: a urna anota a falha e segue. E há um caso em Epitaciolândia
+(AC), no 1º turno, em que o mesmo título foi registrado como eleitor de duas seções diferentes, com a digital
+falhando nas duas. É o tipo de caso que só o TRE explica.
+
+Levada para o país, a proporção dessas três UFs dá cerca de 12,9 mil títulos repetidos no 1º turno e 7,3 mil no 2º,
+a mesma ordem de grandeza da contagem que circulou. Quem for refazer a conta precisa ler cada turno do seu próprio
+pacote: o pacote do 2º turno também traz as linhas do dia do 1º turno, mas elas são da urna física, que pode ter
+servido outra seção naquele dia. Na minha primeira passada, isso criou 4 falsos casos entre municípios.
+
+Não verifiquei a contagem nacional nem o caso Bahia–Rio de Janeiro, porque isso exige ler os logs de todas as urnas
+do país. Como a urna não confere a identidade de quem não é eleitor da seção, o mesmo número em duas urnas distantes
+mostra que alguém digitou aquele número nas duas, não que a mesma pessoa esteve nos dois lugares.
+
+Veredito: acontece. Nas UFs lidas, sempre na mesma cidade, quase sempre no mesmo prédio, e sem efeito no voto. Fica
+como achado o registro de mesários sem identidade conferida. Detalhe em [`MESARIOS.md`](analise/MESARIOS.md).
+
 ---
 
 ## 3. Conclusão
@@ -520,7 +561,7 @@ arquivos do TSE (`cdn.tse.jus.br`); a malha dos mapas vem do IBGE. Tudo baixado 
 | C | Só as linhas de Presidente, 1º e 2º turno 2026 e 2º turno 2022 | Copiadas byte a byte de A, B e E | `scripts/extrair_presidente.py` | `dados/tse/2026/presidente/`, `dados/tse/2022/presidente/` | 406 MB | `MANIFESTO.csv` liga cada arquivo ao .zip oficial e ao hash do TSE |
 | D | Correspondências esperadas, 2º turno | Urna e carga previstas por seção e urnas de contingência, geradas em 24/10/2026 às 12:31 | [Correspondências esperadas](https://dadosabertos.tse.jus.br/dataset/resultados-2026-correspondencias-esperadas-e-efetivadas-2-turno) | `dados/tse/2026/correspondencias/2turno/` | 36 MB | `.sha512` oficial, 28/28 |
 | E | BUs do 2º turno 2022 | Comparação com a eleição anterior | [Resultados 2022 – Boletim de Urna](https://dadosabertos.tse.jus.br/dataset/resultados-2022-boletim-de-urna) | `dados/tse/2022/boletim_urna/2turno/` | 67 MB | `.sha512` oficial, 28/28 |
-| F | Arquivos originais das urnas de AC, RR e AP | Por urna: BU digital, imagem do BU, RDV, log, assinatura | [Arquivos transmitidos para totalização](https://dadosabertos.tse.jus.br/dataset/resultados-2026-arquivos-transmitidos-para-totalizacao) | `dados/tse/2026/arquivos_urna/2turno/partes/` (pedaços de 90 MB) | 1,2 GB | sem hash oficial; `MANIFESTO.csv` próprio |
+| F | Arquivos originais das urnas de AC, RR e AP | Por urna: BU digital, imagem do BU, RDV, log, assinatura | [Arquivos transmitidos para totalização](https://dadosabertos.tse.jus.br/dataset/resultados-2026-arquivos-transmitidos-para-totalizacao) | `dados/tse/2026/arquivos_urna/2turno/partes/` (pedaços de 90 MB); os do 1º turno, usados na H11, ficam fora do git e se baixam com `scripts/baixar_dados_tse.py arquivos_urna_1t AC RR AP` | 1,2 GB (+1,0 GB do 1º turno) | sem hash oficial; `MANIFESTO.csv` próprio em cada pasta |
 | G | RDV e logs das demais UFs | Lidos direto do servidor, baixando só o trecho necessário | mesmo link de F | resultados em `dados/derivados/` | — | conferidos contra a BWeb |
 | H | Resultado oficial (Relatório Resultado da Totalização) | PDF assinado, Brasil e cada UF, 1º e 2º turnos | `cdn.tse.jus.br/.../Relatorio_Resultado_Totalizacao_2026_BR.zip` | `dados/tse/2026/totalizacao/` | 0,5 MB | sem hash oficial |
 | I | Tabelas prontas | Uma linha por seção, logs das seções tardias, recontagem RDV, locais de votação | geradas pelos scripts | `dados/derivados/` | ~40 MB | regeneráveis |
@@ -568,6 +609,7 @@ python3 correspondencia.py              # H3  urnas usadas × previstas
 python3 fuso.py                         # H4  prova de que a urna grava o horário local
 python3 suspeitas.py                    # H4–H8 horário, seções das 19h, liberação, unânimes, Benford
 python3 biometria.py                    # H6  liberação manual (usa cache; --refazer lê logs do servidor, ~30 min)
+python3 mesarios.py                     # H11 mesários com título repetido (precisa dos pacotes de AC, RR e AP dos dois turnos)
 python3 primeiro_turno.py               # H9  1º × 2º turno
 python3 graficos.py                     # gráficos e mapas em docs/graficos/
 
@@ -594,6 +636,7 @@ analise/
   RESULTADOS.md                    horário, seções das 19h, liberação, unânimes, Benford (H4 a H8)
   LOGS_TARDIAS.md                  votos depois das 17h nas seções das 19h (H5)
   BIOMETRIA.md                     liberação manual: por estado, município, hora e mesário (H6)
+  MESARIOS.md                      mesários com o mesmo título em mais de uma seção (H11)
   PRIMEIRO_TURNO.md                1º × 2º turno (H9)
   secoes_para_documentar.csv       seções com urna/carga fora da lista
   secoes_fora_do_padrao_1t_2t.csv  seções muito fora do padrão entre turnos
@@ -698,6 +741,7 @@ Each hypothesis is one way the result could be wrong or altered. Section 2 tests
 | H8 | Benford's law shows made-up numbers. | No sign (weak test) |
 | H9 | The runoff departs from the 1st round, station by station. | Rejected |
 | H10 | The data was "locked" for 72 hours so it could be altered. | Partly true about access; rejected about alteration |
+| H11 | The same poll worker ID shows up in different machines in the same round, even in different states. | It happens; in the states read, always in the same city and with no effect on the vote. Cross-state cases not checked |
 
 ### What would change the conclusion
 
@@ -907,6 +951,48 @@ days later, and by Oct 29 had dropped out of it again.
 Verdict: partly true. The criticism that the data was slow to become accessible has merit. The claim that it was
 hidden to be altered finds no support: the files match the result signed at 11:28 pm on election day.
 
+### H11. Did the same poll worker show up in different machines?
+
+A count circulated saying that about 11,600 voter ID numbers were registered as poll workers in more than one
+machine (7,092 in the 1st round and 4,774 in the runoff), including in different states, with one case between Bahia
+and Rio de Janeiro 2 minutes and 42 seconds apart.
+
+Before voting opens, each machine registers its poll workers by voter ID number. If the ID belongs to a voter of that
+station, the machine checks the fingerprint against the official record. If not, it stores the typed number and a
+fingerprint read on the spot, with no check against any record. The number in the log is a declared number, not a
+confirmed identity. I read the logs of every machine in Acre, Roraima and Amapá, each round from its own package
+(`analise/mesarios.py`).
+
+| Round | Distinct poll worker IDs | IDs in more than one station | Stations involved | Same polling place | Other city or state |
+|---|---|---|---|---|---|
+| 1st | 22,342 | 147 | 223 | 139 | 0 |
+| Runoff | 22,093 | 83 | 125 | 81 | 0 |
+
+The rest (8 in the 1st round, 2 in the runoff) are stations in the same zone, in another building. Every repeated
+number is a valid voter ID (the check digits match), which rules out random typos. The median gap between the ID's
+use in one station and the other is about 9 hours, consistent with someone who worked one station and helped close
+the next one. The stations involved voted like the others in the same places: Lula had 42.0% there versus 42.6% in
+the neighbors in the 1st round, and 45.0% versus 45.7% in the runoff.
+
+Two points deserve attention. Among poll workers who were voters of their own station, about 1 in 7 was registered
+even though the fingerprint did not match the record: the machine logs the failure and carries on. And in
+Epitaciolândia (Acre), in the 1st round, the same ID was registered as a voter of two different stations, with the
+fingerprint failing in both. Only the regional electoral court can explain that one.
+
+Scaled to the whole country, the rate in these three states gives about 12,900 repeated IDs in the 1st round and
+7,300 in the runoff, the same order of magnitude as the circulated count. Anyone redoing the count must read each
+round from its own package: the runoff package also carries lines dated on the 1st round, but they belong to the
+physical machine, which may have served another station that day. My first pass produced 4 false cross-city cases
+that way.
+
+I did not check the national count or the Bahia–Rio case, which requires reading the logs of every machine in the
+country. Since the machine does not confirm the identity of poll workers who are not voters of the station, the same
+number in two distant machines shows that someone typed it in both, not that the same person was in both places.
+
+Verdict: it happens. In the states read, always in the same city, almost always in the same building, and with no
+effect on the vote. The registration of poll workers without a confirmed identity stays as a finding. Details in
+[`MESARIOS.md`](analise/MESARIOS.md).
+
 ---
 
 ## 3. Conclusion
@@ -1000,7 +1086,7 @@ python3 scripts/remontar_arquivos_urna.py   # reassembles the AC, RR, AP machine
 cd analise
 python3 totalizacao.py; python3 consistencia.py; python3 recontagem_rdv.py AC RR AP
 python3 imagem_bu.py AC RR AP; python3 logs_urna.py AC RR AP; python3 correspondencia.py; python3 fuso.py
-python3 suspeitas.py; python3 biometria.py; python3 primeiro_turno.py; python3 graficos.py
+python3 suspeitas.py; python3 biometria.py; python3 mesarios.py; python3 primeiro_turno.py; python3 graficos.py
 ```
 
 ---

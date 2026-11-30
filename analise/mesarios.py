@@ -8,6 +8,7 @@ eram eleitores da seção, e a hora de cada eleitor que cada mesário liberou ("
 
     python3 analise/mesarios.py
 """
+import hashlib
 import os
 import zipfile
 from collections import defaultdict
@@ -28,6 +29,11 @@ UF_TITULO = {"01": "SP", "02": "MG", "03": "RJ", "04": "RS", "05": "BA", "06": "
              "28": "ZZ"}
 
 
+def pseudonimo(t):
+    """Código estável no lugar do número do título (dado pessoal), para não publicar títulos de mesários."""
+    return "m" + hashlib.sha256(("mesarios-2026:" + t).encode()).hexdigest()[:10]
+
+
 def titulo_valido(t):
     """Confere os dígitos verificadores do título de eleitor (12 dígitos: 8 sequenciais + 2 da UF + 2 DV)."""
     if len(t) != 12 or not t.isdigit():
@@ -45,12 +51,21 @@ def titulo_valido(t):
 
 def ler_secao(jez, desloc_h, turno):
     """{título: {"eleitor": bool|None, "horas": [minutos em Brasília de cada ação do mesário]}} no dia do turno."""
-    reg = {turno: defaultdict(lambda: {"eleitor": None, "horas": []})}
+    reg = {turno: defaultdict(lambda: {"eleitor": None, "horas": [], "digital_conferiu": None})}
+    ultima_digital = None  # resultado da última leitura de digital de mesário: True confere, False não confere
     for ln in linhas_log(jez):
         if DIAS.get(ln[:10]) != turno:
             continue
         p = ln.split("\t")
-        if len(p) < 5 or not p[4].startswith("Mesário "):
+        if len(p) < 5:
+            continue
+        if p[4].startswith("Pedido de leitura da biometria do mesário"):
+            ultima_digital = None
+        elif p[4].startswith("Digital capturada não corresponde a digital do eleitor"):
+            ultima_digital = False
+        elif p[4].startswith("Realizada a conferência da biometria do mesário") and ultima_digital is not False:
+            ultima_digital = True
+        if not p[4].startswith("Mesário "):
             continue
         partes = p[4].split()
         if len(partes) < 3 or not partes[1].isdigit():
@@ -60,6 +75,8 @@ def ler_secao(jez, desloc_h, turno):
         r = reg[turno][t]
         if resto == "é eleitor da seção":
             r["eleitor"] = True
+            if r["digital_conferiu"] is not True:
+                r["digital_conferiu"] = ultima_digital
         elif resto == "não é eleitor da seção":
             r["eleitor"] = False
         if resto in ("registrado", "habilitou o eleitor", "já registrado"):
@@ -84,15 +101,17 @@ def main():
         pasta = PASTA_URNA.replace("2turno", f"{turno}turno")
         with zipfile.ZipFile(os.path.join(pasta, f"bu_imgbu_logjez_rdv_vscmr_2026_{turno}t_{uf}.zip")) as z:
             for n in z.namelist():
-                if not n.endswith("-log.jez") or n not in info.index:
+                # o código do pleito no nome do arquivo muda por turno (03220 no 1º, 03221 no 2º)
+                chave = "o03221" + n[6:]
+                if not n.endswith("-log.jez") or chave not in info.index:
                     continue
-                s = info.loc[n]
+                s = info.loc[chave]
                 for turno, regs in ler_secao(z.read(n), int(s.fuso), turno).items():
                     for t, r in regs.items():
                         if r["horas"] or r["eleitor"] is not None:
                             linhas.append({"turno": turno, "titulo": t, "SG_UF": s.SG_UF, "municipio": s.NM_MUNICIPIO,
                                            "zona": s.NR_ZONA, "local": s.NR_LOCAL_VOTACAO, "secao": s.NR_SECAO,
-                                           "eleitor_da_secao": r["eleitor"], "primeira": min(r["horas"], default=None),
+                                           "eleitor_da_secao": r["eleitor"], "digital_conferiu": r["digital_conferiu"], "primeira": min(r["horas"], default=None),
                                            "ultima": max(r["horas"], default=None), "acoes": len(r["horas"]),
                                            "comparecimento": int(s.QT_COMPARECIMENTO if turno == 2 else (s.COMP_1 if s.COMP_1 == s.COMP_1 else 0))})
     m = pd.DataFrame(linhas)
@@ -128,13 +147,24 @@ def main():
             ev = [(h, k) for _, row in g.iterrows() for h, k in [(row.primeira, row.chave_secao), (row.ultima, row.chave_secao)] if h is not None]
             ev.sort()
             gap = min((b[0] - a[0] for a, b in zip(ev, ev[1:]) if a[1] != b[1]), default=None)
-            casos.append({"turno": turno, "titulo": t, "secoes": g.chave_secao.nunique(), "onde": nivel,
+            casos.append({"turno": turno, "titulo": pseudonimo(t), "secoes": g.chave_secao.nunique(), "onde": nivel,
                           "titulo_valido": bool(g.valido.iloc[0]), "uf_do_titulo": g.uf_do_titulo.iloc[0],
                           "ufs_das_secoes": ",".join(sorted(g.SG_UF.unique())),
                           "eleitor_em_quantas": int((g.eleitor_da_secao == True).sum()),  # noqa: E712
                           "menor_intervalo_min": gap, "secoes_lista": "; ".join(g.chave_secao)})
     rs = pd.DataFrame(resumo).set_index("turno")
     L += ["## Quantos", "", md(rs), ""]
+    el = m[m.eleitor_da_secao == True]  # noqa: E712
+    ver = el.groupby("turno").digital_conferiu.agg(
+        registrados="size", conferiu=lambda v: int((v == True).sum()), nao_conferiu=lambda v: int((v == False).sum()))  # noqa: E712
+    ver.index = [f"{k}º" for k in ver.index]
+    L += ["## A urna confere quem é o mesário?", "",
+          "Quando o título digitado é de um eleitor da seção, a urna compara a digital lida com a do cadastro. A tabela "
+          "mostra quantos desses registros tiveram a digital conferida e quantos foram aceitos depois de uma leitura que "
+          "não conferiu (o log registra \"Digital capturada não corresponde\" e, em seguida, o registro do mesário). "
+          "Para mesários que não são eleitores da seção, não há conferência com cadastro nenhum.", "",
+          md(ver.rename(columns={"registrados": "mesários eleitores da seção", "conferiu": "digital conferiu",
+                                 "nao_conferiu": "registrado mesmo sem conferir"})), ""]
     c = pd.DataFrame(casos)
     c.to_csv(CSV, index=False)
     if len(c):
@@ -154,6 +184,23 @@ def main():
             L += ["## Casos entre municípios ou estados diferentes", "",
                   md(outro[["turno", "titulo", "onde", "uf_do_titulo", "ufs_das_secoes", "titulo_valido",
                             "eleitor_em_quantas", "menor_intervalo_min", "secoes_lista"]], index=False), ""]
+    # votação das seções envolvidas × vizinhas do mesmo local
+    linhas_v = []
+    for turno in (1, 2):
+        x = carregar(turno=turno)
+        x = x[x.SG_UF.isin(["AC", "RR", "AP"])].merge(loc, on=["SG_UF", "CD_MUNICIPIO", "NR_ZONA", "NR_SECAO"], how="left")
+        x["ch"] = x.SG_UF + "-" + x.NM_MUNICIPIO + "-" + x.NR_ZONA.astype(str) + "-" + x.NR_SECAO.astype(str)
+        x["loc"] = x.SG_UF + x.CD_MUNICIPIO.astype(str) + "-" + x.NR_ZONA.astype(str) + "-" + x.NR_LOCAL_VOTACAO.astype(str)
+        env = {s.strip() for lst in c[c.turno == turno].secoes_lista for s in lst.split(";")} if len(c) else set()
+        x["env"] = x.ch.isin(env)
+        viz = x[x["loc"].isin(x[x.env]["loc"])]
+        for nome, g in [("seções com título repetido", viz[viz.env]), ("demais seções dos mesmos locais", viz[~viz.env])]:
+            linhas_v.append({"turno": f"{turno}º", "grupo": nome, "seções": len(g),
+                             "% Lula": round(g.V_13.sum() / (g.V_13.sum() + g.V_22.sum()) * 100, 2),
+                             "comparecimento (%)": round(g.QT_COMPARECIMENTO.sum() / g.QT_APTOS.sum() * 100, 1)})
+    L += ["## As seções com título repetido votaram diferente?", "",
+          "Comparação com as outras seções dos mesmos locais de votação. \"% Lula\" = Lula ÷ (Lula + Flávio no 2º turno; "
+          "Lula + Flávio no 1º turno também).", "", md(pd.DataFrame(linhas_v), index=False), ""]
     open(SAIDA, "w", encoding="utf-8").write("\n".join(L) + "\n")
     print("\n".join(L))
 

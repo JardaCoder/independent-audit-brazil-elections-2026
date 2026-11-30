@@ -19,7 +19,7 @@ em vez de listas quando couber). As suspeitas aparecem como "suspeitas que circu
 - **Veredito:** nenhuma evidência de fraude. Resultado oficial íntegro. Nenhum achado material.
 - Documentos principais:
   - `README.md`: explicação para leigos, glossário, origem dos dados, problemas, 12 verificações com gráficos.
-  - `docs/RELATORIO_DE_AUDITORIA.md`: relatório formal (escopo, metodologia P1–P15, achados A1–A8, limitações,
+  - `docs/RELATORIO_DE_AUDITORIA.md`: relatório formal (escopo, metodologia P1–P16, achados A1–A9, limitações,
     parecer, recomendações, anexo com parecer por alegação).
   - `analise/*.md`: saída de cada script (gerada; não editar à mão — rode o script).
 
@@ -39,6 +39,7 @@ em vez de listas quando couber). As suspeitas aparecem como "suspeitas que circu
 | Urnas fora das listas sem explicação | 17 seções, 4.563 votos, saldo +42 Lula |
 | Modelo 1º→2º turno (com lula_1) | R² 0,985 nacional; 0,932 dentro do município |
 | Biometria (logs de 10.809 urnas distintas) | liberações no log = BU em 100%; nas seções das 19h, 245 liberações manuais depois das 17h; taxa por UF 4,1% (RR) a 9,0% (PI) |
+| Mesários repetidos (AC, RR, AP, logs completos) | 147 títulos em >1 seção no 1º turno, 83 no 2º; todos no mesmo município (139/81 no mesmo local); ~1 em 7 mesários eleitores registrados com digital que não conferiu; 1 título eleitor de 2 seções (Epitaciolândia, 1º turno) |
 
 ## Estrutura
 
@@ -78,6 +79,7 @@ python3 recontagem_rdv.py AC RR AP; python3 imagem_bu.py AC RR AP; python3 logs_
 python3 correspondencia.py; python3 suspeitas.py; python3 primeiro_turno.py; python3 graficos.py
 python3 logs_tardias.py            # usa cache; --refazer lê do servidor do TSE (~20 min)
 python3 biometria.py               # usa cache dados/derivados/biometria_logs_2t_2026.csv.gz; --refazer ~30 min
+python3 mesarios.py                # precisa dos pacotes 1t e 2t de AC/RR/AP (1t: baixar_dados_tse.py arquivos_urna_1t AC RR AP)
 python3 recontagem_rdv_nacional.py # usa parciais em dados/derivados/recontagem_rdv/ se existirem; sem eles ~2 h
 ```
 
@@ -100,6 +102,8 @@ e atualize README e `docs/RELATORIO_DE_AUDITORIA.md` se algum número citado mud
 - `*-log.jez` é **zip** (o leia-me diz 7z). Urnas de contingência trazem o log anterior num `.jez` aninhado.
   Ler cada `logd.dat` em ordem e classificar habilitação pela sessão do eleitor (o "tipo" pode vir depois de
   "Eleitor foi habilitado" no mesmo segundo). Filtrar o dia (`25/10/2026`).
+- Logs: o pacote do 2º turno traz linhas do dia do 1º turno da urna FÍSICA, que pode ter servido outra seção no 1º
+  turno. Para o 1º turno, ler o pacote do 1º turno (nomes de arquivo com prefixo o03220 em vez de o03221).
 - RDV/bu.dat são ASN.1/DER; leitor mínimo em `recontagem_rdv.py` (sem especificação oficial). Tipo de voto 6, nas 3 UFs lidas
   localmente, só aparece no AC (51 votos) e a BWeb conta como nulo; qualquer outro tipo desconhecido fica à parte e quebra a conferência.
 - Pacotes de arquivos das urnas têm 2–25 GB por UF: ler remotamente com HTTP Range (`logs_tardias.ArquivoRemoto`,

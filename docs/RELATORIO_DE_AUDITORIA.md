@@ -115,6 +115,7 @@ Detalhes de cada arquivo, tamanhos e locais no repositório: README, apêndice B
 | P13 | Testes de dígitos | Há sinal de números inventados? | Benford 1º e 2º dígitos comparados a uma eleição honesta simulada; uniformidade do último dígito | `suspeitas.py` |
 | P14 | Publicação dos dados | Os dados ficaram "trancados"? | Datas do servidor, do catálogo e dos próprios arquivos | `SERVIDOR.csv`, `CATALOGO.csv` |
 | P15 | Liberação manual em detalhe | Onde, quando e por quem as liberações aconteceram? | Taxa por estado e município nos dois turnos; leitura eleitor a eleitor dos logs de 10.809 urnas (seções das 19h, vizinhas e amostra aleatória de 3.000), com hora e mesário de cada liberação | `biometria.py` |
+| P16 | Identificação dos mesários | O mesmo mesário aparece em urnas diferentes no mesmo turno? | Leitura de todos os registros de mesário nos logs de AC, RR e AP, cada turno no seu pacote; títulos em mais de uma seção, distância entre as seções, intervalo de tempo, validade do título, conferência da digital; votação das seções envolvidas × vizinhas do mesmo local | `mesarios.py` |
 
 ### 2.5 Critérios de avaliação
 
@@ -159,6 +160,7 @@ permitiu ler o RDV de todas as urnas e o log das urnas de interesse evitando bai
 | P12 | O 1º turno explica 93,2% das diferenças entre seções da mesma cidade (98,5% no país). Nenhum grupo desvia a favor de Lula de forma significativa; nas seções das 19h o desvio fica entre −0,12 e +0,18 p.p., sem nenhuma forma distinguível de zero. O grupo de liberação ≥ 20% fica abaixo do previsto para Lula em todas as formas (−0,19 a −0,58 p.p., 3 a 10 mil votos a favor de Flávio). Limite superior de 95% para as seções das 19h, na forma mais desfavorável (EP por município, por UF ou jackknife; média simples ou ponderada): 23.360 votos | `analise/PRIMEIRO_TURNO.md` |
 | P13 | Os dígitos se comportam como os de eleições honestas simuladas; a média do 2º dígito de Lula fica um centésimo abaixo da faixa de 20 simulações, diferença pequena demais para esse teste interpretar; último dígito uniforme | `analise/RESULTADOS.md` §7 |
 | P15 | Taxa entre 4,1% (RR) e 9,0% (PI), alta também em estados pró-Flávio (RS 8,45%); estável entre turnos (+0,07 p.p.). Logs de 10.809 urnas: liberações = BU em 100%; mais liberações de manhã, queda ao longo do dia; nas seções das 19h só 245 liberações depois das 17h. 16 seções com ≥ 50 liberações por um mesário, sem favorecimento (Lula abaixo da zona em 11) | `analise/BIOMETRIA.md` |
+| P16 | AC, RR e AP: 147 títulos em mais de uma seção no 1º turno e 83 no 2º, todos válidos e todos no mesmo município (139 e 81 no mesmo local de votação); nenhum entre municípios ou estados. Votação das seções envolvidas igual à das vizinhas (Lula 42,0% × 42,6% e 45,0% × 45,7%). Cerca de 1 em 7 mesários eleitores da seção registrados com digital que não conferiu; mesários de fora da seção não têm identidade conferida | `analise/MESARIOS.md` |
 | P14 | Arquivos no servidor em 26/10 (~1 dia após a eleição); listados no catálogo em 27/10; ausentes do catálogo na consulta de 29/10, embora ainda no servidor e idênticos | README, H10 |
 
 ---
@@ -178,6 +180,7 @@ afeta o resultado), **informativo**.
 | A6 | Em 29% das liberações manuais (AC, RR, AP), a digital do mesário foi capturada mas não associada a um nome | Informativo | Liberações não favorecem candidato (P11) |
 | A7 | 8 BUs registram emissão até 52 s depois do recebimento pelo TSE (relógio da urna adiantado) | Informativo | Nenhum |
 | A8 | 16 seções (de 10.809 com log lido) em que um mesário liberou 50 ou mais eleitores manualmente; em 2, padrão de leitor biométrico com defeito pela manhã | Informativo | Sem favorecimento: Lula abaixo da zona em 11 das 16 |
+| A9 | A urna registra mesários pelo número de título declarado: sem conferência de identidade quando não são eleitores da seção, e aceitando digital que não confere quando são (cerca de 1 em 7 nas UFs lidas). Um título foi registrado como eleitor de duas seções diferentes em Epitaciolândia (AC), no 1º turno | Relevante (controle) | Nas UFs lidas, sem efeito no voto: seções envolvidas votam como as vizinhas |
 
 **Nenhum achado é material.**
 
@@ -245,6 +248,10 @@ Com base nos procedimentos descritos e dentro do escopo e das limitações acima
    estados onde Flávio venceu e, nos logs lidos, maior de manhã e decrescente ao longo do dia; nas seções que ficaram abertas até as
    19h, só 245 eleitores foram liberados manualmente depois das 17h.
 
+8. A repetição de títulos de mesário entre seções existe, mas, nas UFs lidas por inteiro, fica na mesma cidade e quase
+   sempre no mesmo prédio, e as seções envolvidas votam como as vizinhas. Como a urna não confere a identidade de quem
+   não é eleitor da seção, o mesmo número em duas urnas não mostra que a mesma pessoa esteve nos dois lugares.
+
 **Parecer:** os dados públicos do TSE não apresentam evidência de fraude ou de alteração do resultado da eleição
 presidencial de 2026. O resultado proclamado (Lula 64.256.232 votos, 51,79%; Flávio Bolsonaro 59.826.041 votos,
 48,21%; margem de 4.430.191 votos) é coerente com todos os registros públicos verificados.
@@ -266,11 +273,14 @@ Para o TSE e os TREs, com o objetivo de aumentar a transparência e facilitar au
    arquivos publicados, a única conferência de fora do TSE.
 6. Publicar a especificação do formato ASN.1 do RDV e do BU, junto com as chaves públicas e o procedimento de
    verificação das assinaturas, para que qualquer pessoa possa validá-las.
+7. Rever o registro de mesários na urna: hoje o número declarado de quem não é eleitor da seção não é conferido com
+   cadastro algum, e um registro segue mesmo quando a digital não confere. Publicar a lista de mesários convocados
+   por seção permitiria cruzar com os logs. Esclarecer o caso de Epitaciolândia do achado A9.
 
 Para quem analisa dados eleitorais:
 
-7. Converter o horário da urna para Brasília antes de qualquer análise por horário.
-8. Comparar sempre com um controle (turno anterior, eleição anterior, seções vizinhas) antes de concluir que um
+8. Converter o horário da urna para Brasília antes de qualquer análise por horário.
+9. Comparar sempre com um controle (turno anterior, eleição anterior, seções vizinhas) antes de concluir que um
    padrão é anômalo.
 
 ---
@@ -285,6 +295,7 @@ Para quem analisa dados eleitorais:
 | 106 seções com 100% Lula contra 4 de Flávio | Sim | Não se sustenta como indício. Reflete voto regional; padrão semelhante em 2022 (143 × 4) |
 | Teste de Benford indica manipulação | — | Não se sustenta. Os dígitos se comportam como os de eleições honestas simuladas (Lula um centésimo abaixo da faixa no 2º dígito); teste fraco |
 | Dados trancados por 72 horas | Parcialmente | Procede em parte quanto à acessibilidade (catálogo só em 27/10); não procede quanto a alteração (resultado assinado em 25/10 bate com os arquivos) |
+| Cerca de 11,6 mil títulos de mesário repetidos em urnas diferentes, inclusive em estados diferentes | Não verificado no país; nas UFs lidas, a proporção dá a mesma ordem de grandeza | O fenômeno existe; nas UFs lidas, sempre no mesmo município e sem efeito no voto. Casos entre estados não verificados; o mesmo número em duas urnas não prova que a mesma pessoa esteve nas duas, porque a urna não confere a identidade de quem não é eleitor da seção (A9) |
 | Afirmações políticas e jurídicas | — | Fora do escopo (não constam dos dados) |
 
 ---
