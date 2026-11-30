@@ -25,3 +25,4 @@ dados/derivados/recontagem_rdv/
 # Configuração local do editor/assistente
 .claude/
 skills-lock.json
+dados/tse/2026/arquivos_urna/1turno/*.zip
