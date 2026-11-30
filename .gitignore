@@ -26,3 +26,5 @@ dados/derivados/recontagem_rdv/
 .claude/
 skills-lock.json
 dados/tse/2026/arquivos_urna/1turno/*.zip
+# Registros de mesário com número de título (dado pessoal): ficam fora do git
+dados/derivados/mesarios_nacional/
