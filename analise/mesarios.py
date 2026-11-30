@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from carregar import RAIZ, carregar, fuso
-from estatistica import fmt, locais, md
+from estatistica import ajustar, centrar, coef_cluster, desvio_grupo, especificacoes, fmt, junta_turnos, locais, md
 
 SAIDA = os.path.join(RAIZ, "analise", "MESARIOS.md")
 CSV = os.path.join(RAIZ, "dados", "derivados", "mesarios_repetidos_2026.csv")
@@ -76,7 +76,7 @@ def km(lat1, lon1, lat2, lon2):
 
 
 def carregar_registros():
-    partes = [pd.read_csv(f, dtype={"titulo": str, "segundos_locais": str}) for f in sorted(glob.glob(os.path.join(PASTA, "*.csv.gz")))]
+    partes = [pd.read_csv(f, dtype={"titulo": str, "segundos_locais": str}, low_memory=False) for f in sorted(glob.glob(os.path.join(PASTA, "*.csv.gz")))]
     m = pd.concat(partes, ignore_index=True)
     sem = m[m.titulo.isna()]
     m = m.dropna(subset=["titulo"]).copy()
@@ -110,13 +110,13 @@ def nivel(g):
     return "outro estado"
 
 
-def menor_intervalo(g):
-    """Menor diferença, em segundos (horário de Brasília), entre ações do mesmo título em municípios diferentes."""
+def menor_intervalo(g, col="mun_k"):
+    """Menor diferença, em segundos (horário de Brasília), entre ações do mesmo título em lugares diferentes (`col`)."""
     ev = []
     for _, r in g.iterrows():
         if pd.isna(r.fuso) or not isinstance(r.segundos_locais, str):
             continue
-        ev += [(int(s) + int(r.fuso) * 3600, r.mun_k) for s in r.segundos_locais.split()]
+        ev += [(int(s) + int(r.fuso) * 3600, r[col]) for s in r.segundos_locais.split()]
     ev.sort()
     gaps = [b[0] - a[0] for a, b in zip(ev, ev[1:]) if a[1] != b[1]]
     return min(gaps) if gaps else None
@@ -169,6 +169,7 @@ def main():
                           "digital_conferiu_em": int((g.digital_conferiu == True).sum()),  # noqa: E712
                           "distancia_km": round(dist) if dist is not None else None,
                           "menor_intervalo_s": menor_intervalo(g) if nv in ("outro município, mesmo estado", "outro estado") else None,
+                          "intervalo_secoes_s": menor_intervalo(g, "secao") if nv != "envolve o exterior" else None,
                           "secoes_lista": "; ".join(g.secao)})
     rs = pd.DataFrame(resumo).set_index("turno")
     c = pd.DataFrame(casos)
@@ -180,7 +181,11 @@ def main():
 
     tab = c.groupby(["onde", "turno"]).size().unstack("turno", fill_value=0).reindex(NIVEIS).dropna(how="all").fillna(0).astype(int)
     tab.columns = [f"{k}º turno" for k in tab.columns]
-    L += ["## Onde ficam as seções que compartilham o mesmo título", "", md(tab), ""]
+    med = c.groupby("onde").intervalo_secoes_s.median().div(60).round(0)
+    tab["menor intervalo entre as seções, mediana (min)"] = med.reindex(tab.index).map(lambda v: "" if pd.isna(v) else f"{v:.0f}")
+    L += ["## Onde ficam as seções que compartilham o mesmo título", "", md(tab), "",
+          "O intervalo é a menor diferença de horário (Brasília) entre uma ação do título numa seção e outra ação dele em "
+          "outra seção, no mesmo dia. Casos com o exterior ficam sem intervalo (o relógio segue o fuso de cada país).", ""]
 
     q = pd.DataFrame({
         "títulos com dígitos verificadores válidos (%)": c.groupby("turno").valido.mean().mul(100).round(1),
@@ -189,7 +194,10 @@ def main():
         "eleitor de nenhuma das seções": c.groupby("turno").eleitor_em.apply(lambda s: int((s == 0).sum())),
     })
     q.index = [f"{k}º turno" for k in q.index]
-    L += ["## Características", "", md(q), ""]
+    base = ativos.titulo.drop_duplicates().map(titulo_valido).mean() * 100
+    L += ["## Características", "", md(q), "",
+          f"Para comparar: entre todos os títulos de mesário do país (repetidos ou não), {base:.1f}% têm dígitos "
+          "verificadores válidos. O restante são números digitados errado.", ""]
 
     el = ativos[ativos.eleitor_da_secao == True]  # noqa: E712
     ver = el.groupby("turno").digital_conferiu.agg(registrados="size", conferiu=lambda v: int((v == True).sum()),  # noqa: E712
@@ -222,21 +230,40 @@ def main():
                                           "eleitor_em": "eleitor em", "digital_conferiu_em": "digital conferiu em",
                                           "valido": "título válido"}), index=False), ""]
 
-    linhas_v = []
+    j = junta_turnos()
+    j["secao"] = j.SG_UF + "-" + j.CD_MUNICIPIO.astype(str) + "-" + j.NR_ZONA.astype(str) + "-" + j.NR_SECAO.astype(str)
+    lv = locais()
+    for k in ["CD_MUNICIPIO", "NR_ZONA", "NR_SECAO"]:
+        lv[k] = lv[k].astype(int)
+    j = j.merge(lv, on=CHAVE, how="left")
+    j["local"] = j.mun + "-" + j.NR_ZONA.astype(str) + "-" + j.NR_LOCAL_VOTACAO.astype(str)
+    linhas_v, linhas_r = [], []
     for turno in (1, 2):
         env = {s.strip() for lst in c[c.turno == turno].secoes_lista for s in lst.split(";")}
-        x = sec[sec.turno == turno].copy()
-        x["secao"] = x.SG_UF + "-" + x.CD_MUNICIPIO.astype(str) + "-" + x.NR_ZONA.astype(str) + "-" + x.NR_SECAO.astype(str)
-        x["local"] = x.SG_UF + "-" + x.CD_MUNICIPIO.astype(str) + "-" + x.NR_ZONA.astype(str) + "-" + x.NR_LOCAL_VOTACAO.astype(str)
-        x["env"] = x.secao.isin(env)
-        viz = x[x.local.isin(x[x.env].local)]
-        for nome, g in [("seções com título repetido", viz[viz.env]), ("demais seções dos mesmos locais", viz[~viz.env])]:
-            linhas_v.append({"turno": f"{turno}º", "grupo": nome, "seções": len(g),
-                             "% Lula": round(g.V_13.sum() / (g.V_13.sum() + g.V_22.sum()) * 100, 2),
-                             "comparecimento (%)": round(g.QT_COMPARECIMENTO.sum() / g.QT_APTOS.sum() * 100, 1)})
+        mask = j.secao.isin(env)
+        for col, rot in [("lula_1", "1º turno"), ("lula_2", "2º turno")]:
+            b, se = coef_cluster(centrar(j[col] * 100, j.local), centrar(mask.astype(float), j.local), j.mun)
+            linhas_v.append({"seções com título repetido no": f"{turno}º turno ({fmt(int(mask.sum()))} seções)",
+                             "% Lula medida no": rot, "diferença (pontos)": round(b, 2),
+                             "IC 95%": f"{b - 1.96 * se:+.2f} a {b + 1.96 * se:+.2f}"})
+        if turno == 2:
+            validos = j.loc[mask, "validos_2"].sum()
+            for n, (tipo, fe, p) in especificacoes(j).items():
+                b, se = desvio_grupo(j, ajustar(j, tipo, fe, p)[1], n, mask)
+                linhas_r.append({"especificação": n, "desvio (pontos)": round(b, 3),
+                                 "IC 95%": f"{b - 1.96 * se:+.3f} a {b + 1.96 * se:+.3f}",
+                                 "efeito máximo no saldo (votos)": fmt(int(round(2 * (b + 1.96 * se) / 100 * validos)))})
+    pior = max(int(r["efeito máximo no saldo (votos)"].replace(".", "")) for r in linhas_r)
     L += ["## As seções com título repetido votaram diferente?", "",
-          "Comparação com as outras seções dos mesmos locais de votação. \"% Lula\" = Lula ÷ (Lula + Flávio).", "",
-          md(pd.DataFrame(linhas_v), index=False), ""]
+          "Cada seção comparada com as outras seções do mesmo local de votação (efeito fixo por local, erro-padrão "
+          "agrupado por município), com a % de Lula (Lula ÷ (Lula + Flávio)) dos dois turnos. Se a repetição do "
+          "título tivesse mudado votos, a diferença apareceria no turno em que ela aconteceu e não no outro.", "",
+          md(pd.DataFrame(linhas_v), index=False), "",
+          "Para as seções com título repetido no 2º turno, o desvio em relação ao previsto pelo 1º turno da própria "
+          "seção, nas mesmas seis especificações usadas nas outras verificações. O efeito máximo no saldo é o limite "
+          "superior do intervalo aplicado aos votos válidos dessas seções, nos dois sentidos (ganho de um é perda do "
+          "outro).", "", md(pd.DataFrame(linhas_r), index=False), "",
+          f"No pior caso, {fmt(pior)} votos de saldo, contra uma margem de 4.430.191.", ""]
     if len(sem):
         e = sem.assign(motivo=sem.erro.fillna("")).groupby(["turno", "motivo"]).size().rename("logs").reset_index()
         L += ["## Logs sem registro de mesário no dia", "", md(e, index=False), ""]
